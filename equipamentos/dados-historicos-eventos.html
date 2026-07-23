@@ -791,7 +791,7 @@
                 <tr><td><strong>latitud</strong></td><td>Latitude da posição do veículo.</td><td>Graus decimais</td></tr>
                 <tr><td><strong>longitud</strong></td><td>Longitude da posição do veículo.</td><td>Graus decimais</td></tr>
                 <tr><td><strong>idstatus</strong></td><td>Status da informação reportada pelo equipamento: 1 = Informação atual; 2 = Informação futura.</td><td>Inteiro</td></tr>
-                <tr><td><strong>gmt</strong></td><td>Greenwich Mean Time.</td><td>Texto</td></tr>
+                <tr><td><strong>gmt</strong></td><td>Greenwich Mean Time.</td><td>string</td></tr>
                 <tr><td><strong>fecha</strong></td><td>Data da posição do veículo.</td><td>DateTime</td></tr>
                 <tr><td><strong>hora</strong></td><td>Hora da posição do veículo.</td><td>HH:MM:SS</td></tr>
                 <tr><td><strong>fecha_reporte</strong></td><td>Data e hora da posição do veículo.</td><td>Timestamp</td></tr>
@@ -800,19 +800,19 @@
                 <tr><td><strong>orientacion</strong></td><td>Orientação em graus reportada pelo equipamento GPS.</td><td>Inteiro</td></tr>
                 <tr><td><strong>senal</strong></td><td>Sinal GSM do equipamento GPS.</td><td>Inteiro</td></tr>
                 <tr><td><strong>satelites</strong></td><td>Quantidade de satélites.</td><td>Inteiro</td></tr>
-                <tr><td><strong>inputs</strong></td><td>Estados de cada entrada do equipamento: 0 = Desativada; 1 = Ativada.</td><td>Texto</td></tr>
+                <tr><td><strong>inputs</strong></td><td>Estados de cada entrada do equipamento: 0 = Desativada; 1 = Ativada.</td><td>string</td></tr>
                 <tr><td><strong>odometro</strong></td><td>Metros percorridos pelo veículo, detectados pelo GPS.</td><td>Inteiro</td></tr>
                 <tr><td><strong>bateria_gps</strong></td><td>Percentual ou voltagem da bateria interna do GPS.</td><td>Inteiro | Decimal</td></tr>
                 <tr><td><strong>bateria_veh</strong></td><td>Voltagem (V) da bateria do veículo.</td><td>Decimal</td></tr>
                 <tr><td><strong>ignicion</strong></td><td>Status da ignição: 0 = OFF; 1 = ON; 2 = Desconhecida.</td><td>Inteiro</td></tr>
                 <tr><td><strong>IdConductor</strong></td><td>ID do condutor autenticado, iButton.</td><td>Inteiro</td></tr>
-                <tr><td><strong>domicilio</strong></td><td>Endereço correspondente à posição reportada.</td><td>Texto</td></tr>
+                <tr><td><strong>domicilio</strong></td><td>Endereço correspondente à posição reportada.</td><td>string</td></tr>
                 <tr><td><strong>de_buffer</strong></td><td>Status do tipo de reporte: 0 = Sem buffer; 1 = Buffer.</td><td>Inteiro</td></tr>
                 <tr><td><strong>datos_extras</strong></td><td>Valores obtidos do protocolo OBDII.</td><td>JSON</td></tr>
-                <tr><td><strong>grupo</strong></td><td>Nome do grupo ao qual pertence.</td><td>Texto</td></tr>
-                <tr><td><strong>conductor</strong></td><td>Nome do condutor.</td><td>Texto</td></tr>
-                <tr><td><strong>patente</strong></td><td>Placa do ativo.</td><td>Texto</td></tr>
-                <tr><td><strong>activo</strong></td><td>Nome do ativo.</td><td>Texto</td></tr>
+                <tr><td><strong>grupo</strong></td><td>Nome do grupo ao qual pertence.</td><td>string</td></tr>
+                <tr><td><strong>conductor</strong></td><td>Nome do condutor.</td><td>string</td></tr>
+                <tr><td><strong>patente</strong></td><td>Placa do ativo.</td><td>string</td></tr>
+                <tr><td><strong>activo</strong></td><td>Nome do ativo.</td><td>string</td></tr>
               </tbody>
             </table>
           </div>
@@ -827,5 +827,5 @@
       <span>Documentação técnica API</span>
     </footer>
     <script src="../assets/search.js" defer></script>
-  </body>
+</body>
 </html>
