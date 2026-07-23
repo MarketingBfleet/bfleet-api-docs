@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BFleet | Documentação API</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #8d00da;
+        --primary-dark: #3b006d;
+        --primary-soft: #f3e7ff;
+        --primary-soft-2: #faf5ff;
+        --text: #1f2330;
+        --muted: #6f7282;
+        --line: #eadcf7;
+        --card: #ffffff;
+        --bg: #fbf9fe;
+        --shadow: 0 18px 50px rgba(65, 0, 110, 0.08);
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .topbar {
+        height: 66px;
+        background: linear-gradient(135deg, #25004d, #5f00aa, var(--primary));
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 44px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        box-shadow: 0 8px 30px rgba(61, 0, 105, 0.18);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-width: 280px;
+      }
+
+      .brand img {
+        height: 150px;
+        max-width: 260px;
+        object-fit: contain;
+      }
+
+      .logo-fallback {
+        font-size: 25px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+
+      .divider {
+        width: 1px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .brand-title {
+        font-size: 18px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .search-box {
+        width: 390px;
+        max-width: 40vw;
+        height: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 16px;
+      }
+
+      .search-box span {
+        font-size: 18px;
+        opacity: 0.9;
+      }
+
+      .search-box input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #fff;
+        font-size: 14px;
+      }
+
+      .search-box input::placeholder {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .page {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        min-height: calc(100vh - 66px);
+      }
+
+      .sidebar {
+        background: #fff;
+        border-right: 1px solid var(--line);
+        padding: 30px 26px;
+        position: sticky;
+        top: 66px;
+        height: calc(100vh - 66px);
+        overflow: auto;
+      }
+
+      .sidebar-logo {
+        text-align: center;
+        padding: 8px 0 28px;
+      }
+
+      .sidebar-logo img {
+        height: 60px;
+        max-width: 190px;
+        object-fit: contain;
+      }
+
+      .sidebar-logo .fallback {
+        color: var(--primary);
+        font-size: 34px;
+        font-weight: 900;
+      }
+
+      .sidebar-logo p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+        margin-top: 12px;
+      }
+
+      .side-title {
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin: 20px 0 10px;
+        letter-spacing: 0.3px;
+      }
+
+      .doc-list {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .doc-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 13px 14px;
+        color: #2c2b3a;
+        text-decoration: none;
+        font-size: 14px;
+        border-bottom: 1px solid #f1e8fb;
+        transition: 0.2s;
+      }
+
+      .doc-item:last-child {
+        border-bottom: none;
+      }
+
+      .doc-item:hover {
+        background: var(--primary-soft-2);
+        color: var(--primary);
+      }
+
+      .doc-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .icon {
+        width: 22px;
+        text-align: center;
+        color: var(--primary);
+      }
+
+      .menu-group {
+        border-bottom: 1px solid #f1e8fb;
+        margin: 0;
+        border-radius: 0;
+        background: #fff;
+        overflow: hidden;
+      }
+
+      .menu-group summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 15px 16px;
+        background: #fff;
+        color: #2c2b3a;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+      }
+
+      .menu-group summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .menu-group summary:hover {
+        background: var(--primary-soft-2);
+        color: var(--primary);
+      }
+
+      .menu-group[open] summary {
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-left: 4px solid var(--primary);
+      }
+
+      .menu-group summary span {
+        font-size: 12px;
+        color: #676c77;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .menu-group a {
+        display: block;
+        padding: 11px 16px 11px 42px;
+        color: #5f6270;
+        text-decoration: none;
+        font-size: 13px;
+        border-left: 2px solid #d5c1ea;
+        margin-left: 28px;
+        transition: 0.2s;
+        line-height: 1.4;
+      }
+
+      .menu-group a:hover {
+        color: var(--primary);
+        background: #faf5ff;
+      }
+
+      .menu-group a small {
+        display: block;
+        margin-top: 4px;
+        color: #9aa0ad;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.4;
+      }
+
+      .content {
+        padding: 28px 48px 40px;
+      }
+
+      .breadcrumbs {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #7b7689;
+        font-size: 14px;
+        margin: 4px 0 22px;
+      }
+
+      .breadcrumbs a {
+        color: #7b7689;
+        text-decoration: none;
+      }
+
+      .breadcrumbs strong {
+        color: var(--primary);
+      }
+
+      .doc-card {
+        background: #fff;
+        border: 1px solid #efe4fb;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 38px 48px;
+        max-width: 980px;
+      }
+
+      h1 {
+        color: var(--primary);
+        font-size: 34px;
+        line-height: 1.15;
+        margin-bottom: 18px;
+        letter-spacing: -0.8px;
+      }
+
+      h2 {
+        margin-top: 30px;
+        margin-bottom: 12px;
+        color: #1f2330;
+        font-size: 22px;
+      }
+
+      .endpoint {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+
+      .method {
+        background: var(--primary);
+        color: #fff;
+        padding: 9px 14px;
+        border-radius: 5px;
+        font-weight: 900;
+        font-size: 13px;
+        box-shadow: 0 8px 20px rgba(141, 0, 218, 0.24);
+      }
+
+      .url {
+        font-family: "Consolas", "Courier New", monospace;
+        background: #fbfbfd;
+        border: 1px solid #e4dfea;
+        border-radius: 6px;
+        padding: 10px 14px;
+        color: #1c1d25;
+        min-width: min(620px, 100%);
+      }
+
+      .description {
+        color: #4f5260;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+
+      .details-content {
+        padding-top: 15px;
+      }
+
+      .params-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        margin-top: 15px;
+        margin-bottom: 30px;
+      }
+
+      .params-table th {
+        background: #f6f2fb;
+        color: #2c2738;
+        padding: 14px;
+        text-align: left;
+        border: 1px solid #eadcf7;
+      }
+
+      .params-table td {
+        padding: 14px;
+        border: 1px solid #f1e8fb;
+        color: #4f5260;
+        vertical-align: top;
+      }
+
+      .code {
+        background: #1f2330;
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 15px 0 30px;
+        border: 1px solid #2d3242;
+      }
+
+      .code-header {
+        background: #121620;
+        color: #c7c9d3;
+        padding: 12px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        border-bottom: 1px solid #2d3242;
+      }
+
+      .code pre {
+        margin: 0;
+        padding: 14px 18px;
+        overflow-x: auto;
+        font-family: Consolas, Monaco, monospace;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e8ebf5;
+        white-space: pre-wrap;
+      }
+
+      .note {
+        margin-top: 24px;
+        padding: 16px;
+        background: #f3e7ff;
+        border-left: 4px solid var(--primary);
+        border-radius: 8px;
+        color: #4b4262;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .home-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        margin-top: 28px;
+      }
+
+      .home-card {
+        display: block;
+        min-height: 170px;
+        background: #fff;
+        border: 1px solid #eadcf7;
+        border-radius: 16px;
+        padding: 28px;
+        text-decoration: none;
+        color: #1f2330;
+        transition: 0.25s;
+        overflow: hidden;
+      }
+
+      .home-card:hover {
+        transform: translateY(-4px);
+        border-color: #8d00da;
+        box-shadow: 0 15px 35px rgba(141, 0, 218, 0.15);
+      }
+
+      .home-icon {
+        display: block;
+        font-size: 34px;
+        line-height: 1;
+        margin-bottom: 20px;
+      }
+
+      .home-card h3 {
+        color: #8d00da;
+        margin-bottom: 10px;
+        font-size: 20px;
+      }
+
+      .home-card p {
+        color: #555d70;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .bottom-nav {
+        max-width: 980px;
+        margin-top: 18px;
+        border-top: 1px solid #e7dff1;
+        padding-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        color: #7d7b8a;
+        font-size: 13px;
+      }
+
+      .bottom-nav a {
+        color: #2d2140;
+        text-decoration: none;
+        font-size: 15px;
+        margin-top: 6px;
+        display: block;
+      }
+
+      footer {
+        background: linear-gradient(135deg, #25004d, #5f00aa, var(--primary));
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 44px;
+        font-size: 14px;
+      }
+
+      footer .footer-brand {
+        font-weight: 900;
+        font-size: 20px;
+      }
+
+      footer span {
+        opacity: 0.82;
+      }
+
+      @media (max-width: 1000px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: relative;
+          top: 0;
+          height: auto;
+        }
+
+        .content {
+          padding: 26px 20px;
+        }
+
+        .doc-card {
+          padding: 28px 22px;
+        }
+
+        .topbar {
+          padding: 0 18px;
+        }
+
+        .brand-title,
+        .divider {
+          display: none;
+        }
+
+        .search-box {
+          width: 230px;
+          max-width: 55vw;
+        }
+
+        .home-grid {
+          grid-template-columns: 1fr;
+        }
+
+        footer {
+          flex-direction: column;
+          gap: 8px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img
+          src="../assets/logo-bfleet-branco.png"
+          alt="BFleet"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'block';
+          "
+        />
+        <div class="logo-fallback" style="display: none">BFleet</div>
+        <div class="divider"></div>
+        <div class="brand-title">Documentação API</div>
+      </div>
+
+      <label class="search-box">
+        <span>⌕</span>
+        <input type="search" placeholder="Buscar na documentação" />
+      </label>
+    </header>
+
+    <div class="page">
+            <aside class="sidebar">
+        <div class="sidebar-logo">
+          <img
+            src="../assets/logo-bfleet-branco.png"
+            alt="BFleet"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'block';
+            "
+          />
+          <div class="fallback" style="display: none">BFleet</div>
+          <p>Plataforma completa para gestão e segurança da sua frota.</p>
+        </div>
+
+        <div class="side-title">Documentação Base</div>
+        <div class="doc-list">
+          <a class="doc-item" href="../index.html">Início</a>
+          <a class="doc-item" href="../introducao.html">📖 Introdução</a>
+          <a class="doc-item" href="../gettoken.html">🔐 Autenticação - getToken</a>
+        </div>
+
+        <div class="side-title">Módulos da Plataforma</div>
+        <details class="menu-group">
+          <summary>WebService <span>4 páginas</span></summary>
+          <a href="../webservice/obter-token-informacoes-extras.html">Obter token com informações adicionais</a>
+          <a href="../webservice/dados-do-cliente.html">Dados do cliente</a>
+          <a href="../webservice/dados-de-unidades.html">Dados das unidades</a>
+          <a href="../webservice/informacoes-do-usuario.html">Informações do usuário</a>
+        </details>
+        <details class="menu-group">
+          <summary>Ativos <span>7 páginas</span></summary>
+          <a href="../ativos/lista-de-veiculos.html">Lista de veículos</a>
+          <a href="../ativos/lista-de-veiculos-informacoes-extras.html">Lista de veículos e informações adicionais</a>
+          <a href="../ativos/conteineres-de-ativos.html">Contêineres de ativos</a>
+          <a href="../ativos/odometro-do-veiculo.html">Odômetro do veículo</a>
+          <a href="../ativos/clientes-do-ativo.html">Clientes pertencentes a um ativo</a>
+          <a href="../ativos/tanques-pemex.html">Tanques para PEMEX</a>
+          <a href="../ativos/grupos-de-ativos.html">Grupos de ativos</a>
+        </details>
+        <details class="menu-group">
+          <summary>Condutores <span>7 páginas</span></summary>
+          <a href="../condutores/atualizar-motorista.html">Atualizar motorista</a>
+          <a href="../condutores/criar-motorista.html">Criar motorista</a>
+          <a href="../condutores/excluir-motorista.html">Excluir motorista</a>
+          <a href="../condutores/listar-motoristas.html">Listar motoristas</a>
+          <a href="../condutores/motoristas-com-grupo.html">Motoristas com grupo</a>
+          <a href="../condutores/grupos-de-condutores.html">Grupos de condutores</a>
+          <a href="../condutores/condutor-por-licenca.html">Condutor por licença</a>
+        </details>
+        <details class="menu-group">
+          <summary>Dados da Unidade <span>1 página</span></summary>
+          <a href="../Dados do Ativo/Dados-do-ativo.html">Dados da unidade</a>
+        </details>
+        <details class="menu-group">
+          <summary>Equipamentos <span>6 páginas</span></summary>
+          <a href="../equipamentos/dados-historicos-eventos.html">Dados históricos de eventos do equipamento</a>
+          <a href="../equipamentos/dados-historicos-equipamento.html">Dados históricos do equipamento</a>
+          <a href="../equipamentos/marcas-e-modelos.html">Obter lista de marcas e modelos</a>
+          <a href="../equipamentos/alertas-diarios.html">Obter alertas diários</a>
+          <a href="../equipamentos/lista-de-eventos.html">Lista de eventos</a>
+          <a href="../equipamentos/lista-de-sensores.html">Lista de sensores</a>
+        </details>
+        <details class="menu-group">
+          <summary>Geocercas <span>4 páginas</span></summary>
+          <a href="../geocercas/lista-de-geocercas.html">Lista de geocercas</a>
+          <a href="../geocercas/criar-geocerca.html">Criar geocerca</a>
+          <a href="../geocercas/atualizar-geocerca.html">Atualizar geocerca</a>
+          <a href="../geocercas/excluir-geocerca.html">Excluir geocerca</a>
+        </details>
+        <details class="menu-group">
+          <summary>Lugares <span>4 páginas</span></summary>
+          <a href="../lugares/lista-de-lugares.html">Lista de lugares</a>
+          <a href="../lugares/criar-lugar.html">Criar lugar</a>
+          <a href="../lugares/atualizar-lugar.html">Atualizar lugar</a>
+          <a href="../lugares/excluir-lugar.html">Excluir lugar</a>
+        </details>
+        <details class="menu-group">
+          <summary>Módulos <span>1 página</span></summary>
+          <a href="../modulos/listar-modulos.html">Listar módulos</a>
+        </details>
+        <details class="menu-group">
+          <summary>Relatórios <span>1 página</span></summary>
+          <a href="../relatorios/listar-relatorios.html">Listar relatórios</a>
+        </details>
+        <details class="menu-group">
+          <summary>Plataforma - OnApp <span>10 páginas</span></summary>
+          <a href="../onapp/autenticacao.html">Método de autenticação</a>
+          <a href="../onapp/dados-do-dispositivo.html">Dados do dispositivo</a>
+          <a href="../onapp/listar-rondas.html">Listar rondas</a>
+          <a href="../onapp/pontos-de-ronda.html">Listar pontos de ronda</a>
+          <a href="../onapp/obter-formularios.html">Obter formulários</a>
+          <a href="../onapp/listar-formularios.html">Listar formulários</a>
+          <a href="../onapp/equipamentos-compartilhados.html">Listar equipamentos compartilhados</a>
+          <a href="../onapp/alternar-equipamento-compartilhado.html">Liberar e atribuir equipamento compartilhado</a>
+          <a href="../onapp/listar-menu.html">Listar menu</a>
+          <a href="../onapp/encerrar-sessao.html">Encerrar sessão</a>
+        </details>
+        <details class="menu-group">
+          <summary>Plataforma - OnDriving <span>1 página</span></summary>
+          <a href="../ondriving/viagens-calculadas.html">Lista de viagens calculadas</a>
+        </details>
+        <details class="menu-group">
+          <summary>Plataforma - OnForms <span>1 página</span></summary>
+          <a href="../onforms/respostas-de-formulario.html">Respostas de um formulário</a>
+        </details>
+        <details class="menu-group">
+          <summary>Plataforma - OnReports <span>2 páginas</span></summary>
+          <a href="../onreports/relatorios-programados.html">Listar relatórios programados</a>
+          <a href="../onreports/resultado-relatorio-programado.html">Informações do relatório programado</a>
+        </details>
+        <details class="menu-group">
+          <summary>Plataforma - OnRouting <span>8 páginas</span></summary>
+          <a href="../onrouting/criar-programacao-de-rota.html">Criar programação de rota</a>
+          <a href="../onrouting/rotas-programadas.html">Listar rotas programadas</a>
+          <a href="../onrouting/atualizar-rota-programada.html">Atualizar rota programada</a>
+          <a href="../onrouting/excluir-rota-programada.html">Excluir rota programada</a>
+          <a href="../onrouting/criar-rota.html">Criar rota</a>
+          <a href="../onrouting/listar-rotas.html">Listar rotas</a>
+          <a href="../onrouting/atualizar-rota.html">Atualizar rota</a>
+          <a href="../onrouting/excluir-rota.html">Excluir rota</a>
+        </details>
+        <details class="menu-group">
+          <summary>Plataformas <span>3 páginas</span></summary>
+          <a href="../plataformas/criar-atualizar-plataforma.html">Criar ou atualizar uma plataforma</a>
+          <a href="../plataformas/obter-plataformas.html">Obter plataformas</a>
+          <a href="../plataformas/obter-plataforma.html">Obter plataforma</a>
+        </details>
+        <details class="menu-group">
+          <summary>Códigos de resposta <span>1 página</span></summary>
+          <a href="../codigos-de-resposta/codigos-de-resposta.html">Códigos de resposta</a>
+        </details>
+        <details class="menu-group">
+          <summary>Gestão de Manutenções <span>3 páginas</span></summary>
+          <a href="../manutencoes/manutencoes-preventivas.html">Lista de manutenções preventivas</a>
+          <a href="../manutencoes/ultima-manutencao.html">Dados da última manutenção</a>
+          <a href="../manutencoes/manutencoes-corretivas.html">Lista de manutenções corretivas</a>
+        </details>
+      </aside>
+
+      <!-- * ALTERAR SOMENTE A PARTIR DAQUI -->
+      <main class="content">
+        <nav class="breadcrumbs" aria-label="Navegação estrutural">
+          <a href="../index.html">Início</a><span>›</span>
+          <a href="../equipamentos/lista-de-sensores.html">Equipamentos</a><span>›</span>
+          <strong>Lista de Sensores</strong>
+        </nav>
+        <article class="doc-card">
+          <h1>Lista de Sensores - GetSensors</h1>
+          <div class="endpoint"><span class="method">POST</span><code class="url">https://api.service24gps.com/api/v1/getSensors</code></div>
+          <p class="description">Obtém a lista de todos os sensores disponíveis na plataforma.</p>
+          <div class="details-content">
+            
+            <h2>Parâmetros da Requisição</h2>
+            <table class="params-table">
+              <thead><tr><th>Parâmetro</th><th>Descrição</th><th>Comprimento</th><th>Exemplo</th></tr></thead>
+              <tbody>
+                <tr><td><strong>apikey</strong></td><td>Chave de autorização para uso dos Serviços Web.</td><td>50</td><td>25sdsd234234aa93sdsdsd37c70118e72</td></tr>
+                <tr><td><strong>token</strong></td><td>Token retornado pelo método getToken.</td><td>500</td><td>wfszR/oPIQKjt5HT5NgjDnZ2SAZQ==</td></tr>
+              </tbody>
+            </table>
+            
+            <h2>Exemplo de Requisição</h2>
+            
+            <div class="code">
+              <div class="code-header">cURL</div>
+              <pre>curl --location --request POST 'https://api.service24gps.com/api/v1/getSensors' \
+--header 'Cookie: PHPSESSID=0ab8djc97ouk13tev2t9epf1l2' \
+--form 'apikey="25sdsd234234aa93sdsdsd37c70118e72"' \
+--form 'token="wfszR/oPIQKjt5HT5NgjDnZ2SAZQ=="'</pre>
+            </div>
+            <h2>Exemplo de Resposta</h2>
+            
+            <div class="code">
+              <div class="code-header">JSON</div>
+              <pre>{
+  "status": 200,
+  "data": {
+    "1": "Ignición ON / OFF",
+    "2": "Desconexión de Batería Principal",
+    "3": "Botón de Pánico",
+    "4": "Corte Remoto de Combustible",
+    "5": "Apertura / Cierre de puertas",
+    ...
+  }
+}</pre>
+            </div>
+            
+            <h2>Campos da Resposta</h2>
+            <table class="params-table">
+              <thead><tr><th>Campo</th><th>Descrição</th><th>Formato</th></tr></thead>
+              <tbody>
+                <tr><td><strong>id</strong></td><td>Identificador único do sensor.</td><td>Inteiro</td></tr>
+                <tr><td><strong>nombre</strong></td><td>Nome do sensor.</td><td>Texto</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </main>
+      <!-- * FIM DA ÁREA EDITÁVEL -->
+    </div>
+
+    <footer>
+      <div class="footer-brand">BFleet</div>
+      <span>© 2026 BFleet. Todos os direitos reservados.</span>
+      <span>Documentação técnica API</span>
+    </footer>
+  </body>
+</html>
