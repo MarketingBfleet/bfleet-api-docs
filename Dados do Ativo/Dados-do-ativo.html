@@ -823,13 +823,13 @@
             <table class="params-table">
               <thead><tr><th>Campo</th><th>Descrição</th><th>Formato</th></tr></thead>
               <tbody>
-                <tr><td><strong>UnitId</strong></td><td>Valor pelo qual a unidade ou o veículo é identificado.</td><td>Cadeia de texto</td></tr>
-                <tr><td><strong>UnitPlate</strong></td><td>Refere-se à placa do veículo.</td><td>Cadeia de texto</td></tr>
-                <tr><td><strong>GpsIdentif</strong></td><td>Número de série ou IMEI que permite identificar o dispositivo de rastreamento.</td><td>Cadeia de texto, com comprimento de 16 caracteres.</td></tr>
+                <tr><td><strong>UnitId</strong></td><td>Valor pelo qual a unidade ou o veículo é identificado.</td><td>string</td></tr>
+                <tr><td><strong>UnitPlate</strong></td><td>Refere-se à placa do veículo.</td><td>string</td></tr>
+                <tr><td><strong>GpsIdentif</strong></td><td>Número de série ou IMEI que permite identificar o dispositivo de rastreamento.</td><td>string, com comprimento de 16 caracteres.</td></tr>
                 <tr><td><strong>ReportDate</strong></td><td>Data/hora da posição.</td><td>aaaa-mm-dd hh:mm:ss</td></tr>
                 <tr><td><strong>Latitude</strong></td><td>Latitude da posição do veículo.</td><td>Graus decimais</td></tr>
                 <tr><td><strong>Longitude</strong></td><td>Longitude da posição do veículo.</td><td>Graus decimais</td></tr>
-                <tr><td><strong>UrlLocation</strong></td><td>URL de localização.</td><td>Cadeia de texto</td></tr>
+                <tr><td><strong>UrlLocation</strong></td><td>URL de localização.</td><td>string</td></tr>
                 <tr><td><strong>Altitude</strong></td><td>Altitude da posição do veículo.</td><td>Metros</td></tr>
                 <tr><td><strong>GpsSpeed</strong></td><td>Orientação do veículo, Norte, Sul, Leste etc.</td><td>Quilômetros/hora</td></tr>
                 <tr><td><strong>Direction</strong></td><td>N, S, E, O, NO, NE, SO, SE.</td><td>Orientação do veículo, Norte, Sul, Leste etc.</td></tr>
@@ -837,15 +837,15 @@
                 <tr><td><strong>Ignition</strong></td><td>Status da ignição:<br />0 = OFF<br />1 = ON<br />2 = Desconhecida</td><td>Inteiro</td></tr>
                 <tr><td><strong>Odometer</strong></td><td>Odômetro do veículo na posição.</td><td>Metros</td></tr>
                 <tr><td><strong>IdEvento</strong></td><td>Identificador do evento reportado pelo equipamento GPS.</td><td>Inteiro</td></tr>
-                <tr><td><strong>Domicilio</strong></td><td>Endereço correspondente à latitude e longitude reportadas pelo equipamento.</td><td>Cadeia de texto</td></tr>
+                <tr><td><strong>Domicilio</strong></td><td>Endereço correspondente à latitude e longitude reportadas pelo equipamento.</td><td>string</td></tr>
                 <tr><td><strong>Puerto</strong></td><td>Porta de origem do relatório do equipamento GPS.</td><td>Inteiro</td></tr>
-                <tr><td><strong>IpOrigen</strong></td><td>IP de origem do relatório do equipamento GPS.</td><td>Cadeia de texto</td></tr>
-                <tr><td><strong>BateriaGps</strong></td><td>Nível de tensão ou porcentagem do equipamento GPS.</td><td>Cadeia de texto</td></tr>
-                <tr><td><strong>BateriaVeh</strong></td><td>Nível de tensão da fonte conectada ao GPS.</td><td>Cadeia de texto</td></tr>
-                <tr><td><strong>Grupo</strong></td><td>Nome do grupo ao qual o veículo pertence.</td><td>Cadeia de texto</td></tr>
-                <tr><td><strong>Conductor</strong></td><td>Nome do condutor associado ao veículo.</td><td>Cadeia de texto</td></tr>
-                <tr><td><strong>Inputs</strong></td><td>Estados de cada entrada do equipamento:<br />0 = Desativada<br />1 = Ativada.</td><td>Cadeia de texto</td></tr>
-                <tr><td><strong>TipoDato</strong></td><td>Tipo de dado.</td><td>Cadeia de texto</td></tr>
+                <tr><td><strong>IpOrigen</strong></td><td>IP de origem do relatório do equipamento GPS.</td><td>string</td></tr>
+                <tr><td><strong>BateriaGps</strong></td><td>Nível de tensão ou porcentagem do equipamento GPS.</td><td>string</td></tr>
+                <tr><td><strong>BateriaVeh</strong></td><td>Nível de tensão da fonte conectada ao GPS.</td><td>string</td></tr>
+                <tr><td><strong>Grupo</strong></td><td>Nome do grupo ao qual o veículo pertence.</td><td>string</td></tr>
+                <tr><td><strong>Conductor</strong></td><td>Nome do condutor associado ao veículo.</td><td>string</td></tr>
+                <tr><td><strong>Inputs</strong></td><td>Estados de cada entrada do equipamento:<br />0 = Desativada<br />1 = Ativada.</td><td>string</td></tr>
+                <tr><td><strong>TipoDato</strong></td><td>Tipo de dado.</td><td>string</td></tr>
                 <tr><td><strong>Senal</strong></td><td>Sinal do equipamento GPS.</td><td>Inteiro</td></tr>
                 <tr><td><strong>InsertionDate</strong></td><td>Data/hora de inserção.</td><td>aaaa-mm-dd hh:mm:ss</td></tr>
                 <tr><td><strong>Sensores</strong></td><td>JSON de dados dos sensores.</td><td>JSON</td></tr>
@@ -877,5 +877,5 @@
       <span>Documentação técnica API</span>
     </footer>
     <script src="../assets/search.js" defer></script>
-  </body>
+</body>
 </html>
