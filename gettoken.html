@@ -720,13 +720,15 @@
 
           <div class="endpoint">
             <span class="method">POST</span>
-            <div class="url">https://api.bfleet.com.br/api/v1/gettoken</div>
+            <div class="url">https://api.service24gps.com/api/v1/gettoken</div>
           </div>
 
           <p class="description">
             Para obter acesso às aplicações e ferramentas, o cliente deve
-            solicitar uma chave de autenticação que permitirá utilizar os
-            serviços durante o período definido pela plataforma.
+            solicitar por meio do serviço uma chave (Token) de autenticação,
+            que permitirá utilizar os serviços durante seis horas contínuas.
+            Após esse período, será necessário solicitar um novo Token de
+            autenticação.
           </p>
 
           <details open>
@@ -753,14 +755,17 @@
 
                   <tr>
                     <td>token</td>
-                    <td>Deve ser enviado em branco para geração do token.</td>
+                    <td>Deve ser enviado em branco, como uma string vazia.</td>
                     <td>500</td>
                     <td>""</td>
                   </tr>
 
                   <tr>
                     <td>username</td>
-                    <td>Usuário autorizado para utilizar o serviço.</td>
+                    <td>
+                      Usuário autorizado pelo cliente para utilizar o serviço e
+                      previamente cadastrado.
+                    </td>
                     <td>150</td>
                     <td>usuario</td>
                   </tr>
@@ -769,14 +774,15 @@
                     <td>password</td>
                     <td>Senha associada ao usuário.</td>
                     <td>50</td>
-                    <td>senha</td>
+                    <td>contraseña</td>
                   </tr>
 
                   <tr>
                     <td>get_info</td>
                     <td>
-                      Opcional. Retorna informações adicionais do usuário,
-                      cliente e validade do token.
+                      Opcional. Quando utilizado, retorna o ID do usuário, o
+                      usuário, o ID do cliente, o nome do cliente, o token e o
+                      tempo restante de validade do token.
                     </td>
                     <td>1</td>
                     <td>0</td>
@@ -791,11 +797,11 @@
           <div class="code">
             <div class="code-header"></div>
             <pre>
-curl --location --request POST 'https://api.bfleet.com.br/api/v1/gettoken' \
---form 'apikey=25sdsd234234aa93sdsdsd37c70118e72' \
---form 'token=' \
---form 'username=usuario' \
---form 'password=senha'</pre
+curl --location --request POST 'https://api.service24gps.com/api/v1/gettoken' \
+--form 'apikey="25sdsd234234aa93sdsd37c70118e72"' \
+--form 'token=""' \
+--form 'username="usuario"' \
+--form 'password="contraseña"'</pre
             >
           </div>
 
@@ -812,7 +818,7 @@ curl --location --request POST 'https://api.bfleet.com.br/api/v1/gettoken' \
           </div>
 
           <div class="note">
-            O token possui validade definida pela plataforma. Após expirar, uma
+            O token possui validade de seis horas contínuas. Após expirar, uma
             nova autenticação deverá ser realizada.
           </div>
         </section>
